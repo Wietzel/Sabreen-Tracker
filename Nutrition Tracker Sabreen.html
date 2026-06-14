@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///Users/wietzebijl/Downloads/form-tracker_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Form — Nutrition &amp; Training</title>
+<link href="./Nutrition Tracker Sabreen_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2EE; --surface: #FFFFFF; --surface2: #EDE9E3;
+  --primary: #2A5C45; --primary-lt: #3D7A5E;
+  --accent: #C8603C; --accent-lt: #E07A55;
+  --text: #1A1A1A; --muted: #7A7872; --border: #E0DCD6;
+  --protein: #4A7ED4; --fat: #C8603C; --carbs: #5A9E6A;
+  --warn: #C8903C; --danger: #C83C3C; --success: #3C9E6A;
+  --nav-h: 72px; --radius: 16px; --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+h1,h2,h3 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+button { cursor: pointer; font-family: 'DM Sans', sans-serif; border: none; background: none; }
+input, select, textarea { font-family: 'DM Sans', sans-serif; }
+
+/* SETUP */
+#setup-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 32px 24px; }
+.setup-logo { font-family: 'DM Serif Display', serif; font-size: 52px; color: var(--primary); letter-spacing: -2px; margin-bottom: 6px; }
+.setup-sub { color: var(--muted); font-size: 14px; margin-bottom: 48px; text-align: center; line-height: 1.5; }
+.setup-card { background: var(--surface); border-radius: var(--radius); padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+.setup-card h2 { font-size: 22px; margin-bottom: 6px; }
+.setup-card p { color: var(--muted); font-size: 13px; line-height: 1.55; margin-bottom: 24px; }
+
+/* FORM FIELDS */
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 5px; }
+.form-field input, .form-field select { width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; background: var(--bg); color: var(--text); outline: none; transition: border-color 0.2s; }
+.form-field input:focus, .form-field select:focus { border-color: var(--primary); }
+.hint { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+.form-row { display: flex; gap: 10px; }
+.form-row .form-field { flex: 1; }
+
+/* BUTTONS */
+.btn-primary { width: 100%; padding: 14px; background: var(--primary); color: white; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; transition: background 0.2s; }
+.btn-primary:hover { background: var(--primary-lt); }
+.btn-add { background: var(--primary); color: white; padding: 9px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; transition: background 0.15s; }
+.btn-add:hover { background: var(--primary-lt); }
+.btn-add-sm { background: var(--surface2); color: var(--text); padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; transition: background 0.15s; }
+.btn-add-sm:hover { background: var(--border); }
+.btn-full { width: 100%; padding: 13px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; transition: all 0.15s; margin-top: 8px; }
+.btn-full.primary { background: var(--primary); color: white; }
+.btn-full.primary:hover { background: var(--primary-lt); }
+.btn-full.secondary { background: var(--surface2); color: var(--text); }
+.btn-full.secondary:hover { background: var(--border); }
+
+/* APP */
+#app { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.hidden { display: none !important; }
+
+/* TOP BAR */
+.top-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.top-bar-logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--primary); letter-spacing: -0.5px; }
+.top-bar-right { display: flex; align-items: center; gap: 8px; }
+.top-bar-date { font-size: 13px; color: var(--muted); }
+.icon-btn { background: none; border: none; padding: 4px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.icon-btn:hover { color: var(--text); }
+
+/* CONTENT + NAV */
+#content { flex: 1; overflow-y: auto; padding-bottom: var(--nav-h); }
+.bottom-nav { height: var(--nav-h); background: var(--surface); border-top: 1px solid var(--border); display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; }
+.nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); transition: color 0.2s; }
+.nav-btn.active { color: var(--primary); }
+.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn span { font-size: 10px; font-weight: 500; letter-spacing: 0.03em; }
+
+/* CARDS */
+.card { background: var(--surface); border-radius: var(--radius); padding: 20px; margin: 12px 16px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); }
+.section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 20px 20px 8px; }
+
+/* MACRO RINGS */
+.rings-card { background: var(--primary); border-radius: var(--radius); padding: 22px 20px; margin: 12px 16px; color: white; }
+.rings-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; gap: 8px; }
+.rings-title { font-family: 'DM Serif Display', serif; font-size: 17px; opacity: 0.9; line-height: 1.3; }
+.day-type-pills { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.day-pill { padding: 4px 9px; border-radius: 20px; font-size: 10px; font-weight: 600; border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.6); background: transparent; letter-spacing: 0.03em; transition: all 0.15s; }
+.day-pill.active { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.8); color: white; }
+.rings-row { display: flex; align-items: center; justify-content: space-around; }
+.ring-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ring-label { font-size: 10px; font-weight: 500; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em; }
+.ring-val { font-size: 12px; font-weight: 600; opacity: 0.9; }
+.ring-center-text { font-family: 'DM Serif Display', serif; font-size: 22px; fill: white; }
+.ring-center-sub { font-size: 11px; fill: rgba(255,255,255,0.6); }
+
+/* FLAGS */
+.flag { border-radius: var(--radius-sm); padding: 12px 14px; margin: 0 16px 10px; display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.4; }
+.flag.warn { background: #FFF5E6; color: #8A5C1A; border-left: 3px solid var(--warn); }
+.flag.danger { background: #FFF0F0; color: #8A1A1A; border-left: 3px solid var(--danger); }
+
+/* ENTRIES */
+.food-entry { display: flex; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); gap: 12px; }
+.food-entry:last-child { border-bottom: none; }
+.food-entry-info { flex: 1; min-width: 0; }
+.food-entry-name { font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.food-entry-macros { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.food-entry-kcal { font-weight: 600; font-size: 15px; color: var(--primary); flex-shrink: 0; }
+.del-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 18px; border-radius: 50%; flex-shrink: 0; }
+.del-btn:hover { background: var(--surface2); color: var(--danger); }
+.exercise-entry { display: flex; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); gap: 10px; }
+.exercise-entry:last-child { border-bottom: none; }
+.exercise-entry-info { flex: 1; min-width: 0; }
+.exercise-entry-name { font-weight: 500; font-size: 14px; }
+.exercise-entry-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* CHIPS */
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.chip { padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+.chip-muscle { background: #EAF0FF; color: #2A4E9E; }
+.chip-equip { background: var(--surface2); color: var(--muted); }
+.chip-cat-strength { background: #FFF0E6; color: #8A3C1A; }
+.chip-cat-cardio { background: #E6F4FF; color: #1A5C8A; }
+.chip-cat-flexibility { background: #E6FFF0; color: #1A6A3C; }
+
+/* PROGRESS BARS */
+.progress-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+.progress-label { font-size: 12px; font-weight: 500; width: 64px; flex-shrink: 0; }
+.progress-bar-bg { flex: 1; height: 6px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.progress-pct { font-size: 12px; color: var(--muted); width: 46px; text-align: right; flex-shrink: 0; }
+
+/* WEEK STRIP */
+.week-strip { display: flex; padding: 12px 16px; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--surface); }
+.week-strip::-webkit-scrollbar { display: none; }
+.week-day { flex-shrink: 0; width: 44px; height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; gap: 2px; background: transparent; border: 1.5px solid transparent; transition: all 0.15s; position: relative; }
+.week-day.active { background: var(--primary); border-color: var(--primary); }
+.week-day.today { border-color: var(--primary); }
+.week-day.has-data::after { content: ''; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); position: absolute; bottom: 6px; }
+.week-day.active.has-data::after { background: rgba(255,255,255,0.5); }
+.week-day-name { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.week-day.active .week-day-name { color: rgba(255,255,255,0.7); }
+.week-day-num { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.week-day.active .week-day-num { color: white; }
+.week-day.today:not(.active) .week-day-num { color: var(--primary); }
+
+/* GAP CARD */
+.gap-card { background: linear-gradient(140deg, #1E4433 0%, #2D6B52 100%); border-radius: var(--radius); padding: 18px 20px; margin: 0 16px 12px; color: white; }
+.gap-card h3 { font-family: 'DM Serif Display', serif; font-size: 17px; margin-bottom: 6px; }
+.gap-card p { font-size: 13px; opacity: 0.8; line-height: 1.5; }
+.gap-item { background: rgba(255,255,255,0.1); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 10px; }
+.gap-item-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.gap-item-detail { font-size: 12px; opacity: 0.75; line-height: 1.4; }
+.gap-item-target { font-size: 11px; opacity: 0.6; margin-top: 3px; font-style: italic; }
+.covered-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.covered-tag { padding: 3px 8px; border-radius: 20px; font-size: 11px; background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
+
+/* LIBRARY SUBTABS */
+.lib-subtabs { display: flex; padding: 12px 16px 0; gap: 8px; }
+.lib-subtab { padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1.5px solid var(--border); color: var(--muted); transition: all 0.15s; }
+.lib-subtab.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+/* MODAL */
+#modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
+.modal { background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; width: 100%; max-width: 500px; max-height: 90vh; display: flex; flex-direction: column; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.modal-header h3 { font-size: 18px; }
+.modal-close { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--muted); line-height: 1; }
+#modal-body { overflow-y: auto; padding: 16px 20px 36px; flex: 1; }
+
+/* SEARCH */
+.search-list { border: 1.5px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-top: 12px; }
+.search-list-item { padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s; }
+.search-list-item:last-child { border-bottom: none; }
+.search-list-item:hover { background: var(--bg); }
+.search-list-item-name { font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+.search-list-item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* MACRO PREVIEW */
+.macro-preview { background: var(--bg); border-radius: var(--radius-sm); padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.macro-preview-item { text-align: center; }
+.macro-preview-val { font-weight: 600; font-size: 18px; }
+.macro-preview-label { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+/* MUSCLE GRID */
+.muscle-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.muscle-toggle { padding: 5px 10px; border-radius: 20px; font-size: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); transition: all 0.15s; }
+.muscle-toggle.selected { background: var(--primary); border-color: var(--primary); color: white; }
+
+/* MISC */
+.sep { height: 1px; background: var(--border); margin: 14px 0; }
+.text-muted { color: var(--muted); font-size: 13px; }
+.empty-state { text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.empty-state .emoji { font-size: 28px; margin-bottom: 8px; }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.search-input-row { display: flex; gap: 8px; }
+.search-input-row input { flex: 1; }
+.export-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; background: var(--bg); color: var(--text); transition: all 0.15s; margin-top: 8px; }
+.export-btn:hover { border-color: var(--primary); color: var(--primary); }
+</style>
+</head>
+<body>
+
+<div id="setup-screen">
+  <div class="setup-logo">Form</div>
+  <p class="setup-sub">Your personal nutrition &amp; training tracker</p>
+  <div class="setup-card">
+    <h2>Get started</h2>
+    <p>No account needed. Everything lives on your device.</p>
+    <div class="form-field">
+      <label>Your name</label>
+      <input type="text" id="setup-name" placeholder="e.g. Sara" autocomplete="off">
+    </div>
+    <button class="btn-primary" onclick="setupDone()">Start tracking</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="top-bar">
+    <span class="top-bar-logo">Form</span>
+    <div class="top-bar-right">
+      <span class="top-bar-date" id="top-date"></span>
+      <button class="icon-btn" onclick="openSettings()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="content">
+    <div id="tab-today"></div>
+    <div id="tab-food" class="hidden"></div>
+    <div id="tab-exercise" class="hidden"></div>
+    <div id="tab-library" class="hidden"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-today" onclick="showTab(&#39;today&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline></svg>
+      <span>Today</span>
+    </button>
+    <button class="nav-btn" id="nav-food" onclick="showTab(&#39;food&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"></path></svg>
+      <span>Food</span>
+    </button>
+    <button class="nav-btn" id="nav-exercise" onclick="showTab(&#39;exercise&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+      <span>Training</span>
+    </button>
+    <button class="nav-btn" id="nav-library" onclick="showTab(&#39;library&#39;)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      <span>Library</span>
+    </button>
+  </nav>
+
+  <div id="modal-overlay" class="hidden" onclick="handleModalOutside(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONSTANTS ─────────────────────────────────
+const TARGETS = {
+  rest:     { kcal: 2050, protein: 105, fat: 47, carbs: 220, carbsFlag: null },
+  strength: { kcal: 2050, protein: 115, fat: 47, carbs: 220, carbsFlag: 180 },
+  cardio:   { kcal: 2100, protein: 105, fat: 47, carbs: 240, carbsFlag: 220 },
+  mixed:    { kcal: 2100, protein: 115, fat: 47, carbs: 240, carbsFlag: 220 }
+};
+
+const MUSCLE_GROUPS = ['Chest','Shoulders','Triceps','Back','Biceps','Core','Quads','Glutes','Hamstrings','Cardiovascular','Full Body','Flexibility'];
+const KEY_STRENGTH = ['Chest','Shoulders','Triceps','Back','Biceps','Core','Quads','Glutes','Hamstrings'];
+const CATEGORIES = ['strength','cardio','flexibility'];
+const EQUIPMENT = ['bodyweight','kettlebell','weights','none'];
+
+const DEFAULT_EXERCISES = [
+  {id:'ex1',  name:'Run 5K',               muscleGroups:['Cardiovascular'],                    equipment:'none',       category:'cardio',      instructions:'Easy-moderate pace, 25–35 min'},
+  {id:'ex2',  name:'Pull-ups',             muscleGroups:['Back','Biceps'],                     equipment:'bodyweight', category:'strength',    instructions:'Full range, controlled descent · 3×10'},
+  {id:'ex3',  name:'Stairmaster',          muscleGroups:['Cardiovascular','Quads','Glutes'],   equipment:'none',       category:'cardio',      instructions:'Steady pace · 15 min'},
+  {id:'ex4',  name:'Yoga',                 muscleGroups:['Flexibility','Full Body'],            equipment:'none',       category:'flexibility', instructions:'45 min'},
+  {id:'ex5',  name:'Pilates',              muscleGroups:['Core','Flexibility'],                 equipment:'bodyweight', category:'flexibility', instructions:'45 min, can add light weights'},
+  {id:'ex6',  name:'Kitesurfing',          muscleGroups:['Cardiovascular','Full Body'],         equipment:'none',       category:'cardio',      instructions:'1 hour session'},
+  {id:'ex7',  name:'Push-ups',             muscleGroups:['Chest','Shoulders','Triceps'],       equipment:'bodyweight', category:'strength',    instructions:'Core tight, full range · 3×12–20'},
+  {id:'ex8',  name:'Goblet Squat',         muscleGroups:['Quads','Glutes'],                    equipment:'kettlebell', category:'strength',    instructions:'KB at chest, squat below parallel · 3×12'},
+  {id:'ex9',  name:'Reverse Lunge',        muscleGroups:['Quads','Glutes','Hamstrings'],       equipment:'bodyweight', category:'strength',    instructions:'Rear knee hovers ~1cm from floor · 3×10 each'},
+  {id:'ex10', name:'Bulgarian Split Squat',muscleGroups:['Quads','Glutes'],                    equipment:'bodyweight', category:'strength',    instructions:'Rear foot elevated · 3×8 each leg'},
+  {id:'ex11', name:'Kettlebell RDL',       muscleGroups:['Hamstrings','Glutes'],               equipment:'kettlebell', category:'strength',    instructions:'Hinge at hips, feel the stretch · 3×12'},
+  {id:'ex12', name:'Hip Thrust',           muscleGroups:['Glutes'],                            equipment:'bodyweight', category:'strength',    instructions:'Back on bench, drive hips up, squeeze · 3×15'},
+  {id:'ex13', name:'Kettlebell Swing',     muscleGroups:['Glutes','Hamstrings','Cardiovascular'],equipment:'kettlebell',category:'strength',    instructions:'Hinge-drive, not a squat — power from hips · 3×15'},
+  {id:'ex14', name:'Pike Push-up',         muscleGroups:['Shoulders','Triceps'],               equipment:'bodyweight', category:'strength',    instructions:'Inverted V, lower head toward floor · 3×10'},
+  {id:'ex15', name:'Diamond Push-up',      muscleGroups:['Triceps','Chest'],                   equipment:'bodyweight', category:'strength',    instructions:'Hands form diamond under chest · 3×10–15'},
+];
+
+// ── STATE ─────────────────────────────────────
+let S = {
+  tab: 'today',
+  selectedDate: todayStr(),
+  libSubtab: 'foods',
+  _searchResults: [],
+  _tempMuscles: [],
+};
+let _currentFood = null; // for log modal
+
+// ── STORAGE ───────────────────────────────────
+const LS = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set: (k, v) => { localStorage.setItem(k, JSON.stringify(v)); },
+};
+const getSettings  = ()  => LS.get('fm_settings', { name: '' });
+const saveSettings = (v) => LS.set('fm_settings', v);
+const getFoods     = ()  => LS.get('fm_foods', []);
+const saveFoods    = (v) => LS.set('fm_foods', v);
+const getFoodLog   = ()  => LS.get('fm_food_log', []);
+const saveFoodLog  = (v) => LS.set('fm_food_log', v);
+const getExercises = ()  => { const v = LS.get('fm_exercises', null); if (!v) { LS.set('fm_exercises', DEFAULT_EXERCISES); return DEFAULT_EXERCISES; } return v; };
+const saveExercises= (v) => LS.set('fm_exercises', v);
+const getPlan      = ()  => LS.get('fm_plan', {});
+const savePlan     = (v) => LS.set('fm_plan', v);
+const getWLog      = ()  => LS.get('fm_wlog', []);
+const saveWLog     = (v) => LS.set('fm_wlog', v);
+const getDayTypes  = ()  => LS.get('fm_daytypes', {});
+const saveDayTypes = (v) => LS.set('fm_daytypes', v);
+
+// ── HELPERS ───────────────────────────────────
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
+function r(v) { return Math.round(v || 0); }
+function getDayType(d) { return getDayTypes()[d] || 'rest'; }
+function setDayType(d, t) { const dt = getDayTypes(); dt[d] = t; saveDayTypes(dt); }
+
+function formatHeader(str) {
+  return new Date(str + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' });
+}
+function formatShort(str) {
+  const d = new Date(str + 'T12:00:00');
+  return { day: d.toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2), num: d.getDate() };
+}
+
+function getDailyTotals(date) {
+  return getFoodLog().filter(e => e.date === date).reduce((a,e) => ({
+    kcal: a.kcal + (e.kcal||0), protein: a.protein + (e.protein||0),
+    fat: a.fat + (e.fat||0), carbs: a.carbs + (e.carbs||0),
+  }), {kcal:0, protein:0, fat:0, carbs:0});
+}
+
+function getWeekDates(anchor) {
+  const base = new Date((anchor || S.selectedDate) + 'T12:00:00');
+  const dow = base.getDay();
+  const mon = new Date(base);
+  mon.setDate(base.getDate() - (dow === 0 ? 6 : dow - 1));
+  return Array.from({length:7}, (_,i) => {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    return d.toISOString().split('T')[0];
+  });
+}
+
+function getWeeklyMusclesCovered() {
+  const dates = getWeekDates(todayStr());
+  const log = getWLog().filter(e => dates.includes(e.date));
+  const exs = getExercises();
+  const covered = new Set();
+  log.forEach(l => { const ex = exs.find(e => e.id === l.exerciseId); if (ex) ex.muscleGroups.forEach(m => covered.add(m)); });
+  return [...covered];
+}
+
+function getFlags(date) {
+  if (date !== todayStr() || new Date().getHours() < 12) return [];
+  const totals = getDailyTotals(date);
+  const targets = TARGETS[getDayType(date)];
+  const flags = [];
+  const pPct = totals.protein / targets.protein;
+  const kPct = totals.kcal / targets.kcal;
+  if (pPct < 0.5)       flags.push({type:'danger', msg:`Protein low — ${r(totals.protein)}g of ${targets.protein}g. Prioritise protein in your next meal.`});
+  else if (pPct < 0.75) flags.push({type:'warn',   msg:`Protein at ${r(totals.protein)}g — ${targets.protein - r(totals.protein)}g to go today.`});
+  if (targets.carbsFlag && totals.carbs < targets.carbsFlag * 0.55)
+    flags.push({type:'warn', msg:`Carbs low for a ${getDayType(date)} day — ${r(totals.carbs)}g logged, target ${targets.carbsFlag}g.`});
+  if (kPct < 0.4 && new Date().getHours() >= 16)
+    flags.push({type:'danger', msg:`Only ${r(totals.kcal)} kcal logged — you may be under-eating today.`});
+  return flags;
+}
+
+// ── RULE-BASED GAP DETECTION ─────────────────
+function detectGapsLocal() {
+  const covered = getWeeklyMusclesCovered();
+  const exs = getExercises();
+  const gaps = KEY_STRENGTH.filter(mg => !covered.includes(mg));
+  const usedIds = new Set();
+  const suggestions = [];
+  gaps.forEach(gap => {
+    const match = exs.find(ex =>
+      ex.muscleGroups.includes(gap) && ex.category === 'strength' && !usedIds.has(ex.id)
+    );
+    if (match) { usedIds.add(match.id); suggestions.push({ gap, exercise: match }); }
+  });
+  return { gaps, suggestions, covered };
+}
+
+// ── OPENFOODFACTS ─────────────────────────────
+async function searchOpenFoodFacts(q) {
+  const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&json=1&page_size=8&fields=product_name,brands,nutriments`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Search failed');
+  const data = await res.json();
+  return (data.products || [])
+    .filter(p => {
+      const nm = p.nutriments;
+      return p.product_name && nm && (nm['energy-kcal_100g'] != null || nm['energy_100g'] != null);
+    })
+    .slice(0, 6)
+    .map(p => {
+      const nm = p.nutriments;
+      const kcal = nm['energy-kcal_100g'] ?? Math.round((nm['energy_100g'] || 0) / 4.184);
+      const brand = p.brands ? ` · ${p.brands.split(',')[0].trim()}` : '';
+      return {
+        name: p.product_name.trim(),
+        displayName: p.product_name.trim() + brand,
+        per100g: {
+          kcal: r(kcal),
+          protein: r(nm['proteins_100g'] || 0),
+          fat: r(nm['fat_100g'] || 0),
+          carbs: r(nm['carbohydrates_100g'] || 0),
+        }
+      };
+    });
+}
+
+// ── SVG RING ──────────────────────────────────
+function svgRing({value, max, color, size, sw, big}) {
+  const rs = (size - sw) / 2;
+  const c = 2 * Math.PI * rs;
+  const pct = Math.min((value||0) / (max||1), 1);
+  const offset = c * (1 - pct);
+  const cx = size / 2;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle cx="${cx}" cy="${cx}" r="${rs}" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="${sw}"/>
+    <circle cx="${cx}" cy="${cx}" r="${rs}" fill="none" stroke="${color}" stroke-width="${sw}"
+      stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
+      stroke-linecap="round" transform="rotate(-90 ${cx} ${cx})" style="transition:stroke-dashoffset 0.7s ease"/>
+    ${big
+      ? `<text x="${cx}" y="${cx-5}" text-anchor="middle" class="ring-center-text">${r(value)}</text>
+         <text x="${cx}" y="${cx+14}" text-anchor="middle" class="ring-center-sub">/ ${r(max)} kcal</text>`
+      : `<text x="${cx}" y="${cx+5}" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="600" font-size="13" fill="rgba(255,255,255,0.9)">${r(value)}</text>`
+    }
+  </svg>`;
+}
+
+// ── RENDER: TODAY ─────────────────────────────
+function renderToday() {
+  const date = todayStr();
+  const dt = getDayType(date);
+  const targets = TARGETS[dt];
+  const totals = getDailyTotals(date);
+  const flags = getFlags(date);
+  const gapData = detectGapsLocal();
+
+  const pills = ['rest','strength','cardio','mixed'].map(t =>
+    `<button class="day-pill${t===dt?' active':''}" onclick="setDay('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`
+  ).join('');
+
+  const bigRing = svgRing({value:totals.kcal, max:targets.kcal, color:'rgba(255,255,255,0.9)', size:116, sw:8, big:true});
+  const pR = svgRing({value:totals.protein, max:targets.protein, color:'#7ECEF4', size:70, sw:7});
+  const fR = svgRing({value:totals.fat,     max:targets.fat,     color:'#F4A87E', size:70, sw:7});
+  const cR = svgRing({value:totals.carbs,   max:targets.carbs,   color:'#7EF4A8', size:70, sw:7});
+
+  const flagsHtml = flags.map(f =>
+    `<div class="flag ${f.type}"><span>${f.type==='danger'?'⚠️':'💛'}</span><span>${f.msg}</span></div>`
+  ).join('');
+
+  const plan = getPlan()[date] || [];
+  const exs = getExercises();
+  const planHtml = plan.length
+    ? plan.map(p => {
+        const ex = exs.find(e => e.id === p.exerciseId); if (!ex) return '';
+        const detail = [p.sets&&`${p.sets} sets`, p.reps&&`${p.reps} reps`, p.duration&&`${p.duration} min`].filter(Boolean).join(' · ');
+        return `<div class="exercise-entry"><div class="exercise-entry-info"><div class="exercise-entry-name">${ex.name}</div><div class="exercise-entry-detail">${detail || ex.instructions}</div></div></div>`;
+      }).join('')
+    : `<div class="empty-state"><div class="emoji">📋</div>No exercises planned today</div>`;
+
+  const gapInsight = gapData.gaps.length === 0
+    ? `<h3>All balanced this week 💪</h3><p>Every major muscle group covered. Great consistency.</p>`
+    : `<h3>Not yet trained this week</h3>
+       <p>${gapData.gaps.slice(0,4).join(', ')}${gapData.gaps.length>4?' + more':''}</p>
+       <p style="font-size:12px;opacity:0.6;margin-top:4px">See Training tab for suggested exercises →</p>`;
+
+  document.getElementById('tab-today').innerHTML = `
+    <div class="rings-card">
+      <div class="rings-top">
+        <span class="rings-title">${formatHeader(date).split(',')[0]}</span>
+        <div class="day-type-pills">${pills}</div>
+      </div>
+      <div class="rings-row">
+        <div class="ring-item">${bigRing}<span class="ring-label">Calories</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="ring-item" style="flex-direction:row;gap:8px;align-items:center">${pR}<div><div class="ring-val">${r(totals.protein)}g</div><div class="ring-label">Protein</div></div></div>
+          <div class="ring-item" style="flex-direction:row;gap:8px;align-items:center">${fR}<div><div class="ring-val">${r(totals.fat)}g</div><div class="ring-label">Fat</div></div></div>
+          <div class="ring-item" style="flex-direction:row;gap:8px;align-items:center">${cR}<div><div class="ring-val">${r(totals.carbs)}g</div><div class="ring-label">Carbs</div></div></div>
+        </div>
+      </div>
+    </div>
+    ${flagsHtml}
+    <div class="section-title">Today's training</div>
+    <div class="card" style="padding:0;overflow:hidden">${planHtml}</div>
+    <div class="gap-card">${gapInsight}</div>
+    <div style="height:8px"></div>
+  `;
+}
+
+// ── RENDER: FOOD ──────────────────────────────
+function renderFood() {
+  const date = todayStr();
+  const log = getFoodLog().filter(e => e.date === date);
+  const totals = getDailyTotals(date);
+  const targets = TARGETS[getDayType(date)];
+
+  const mkBar = (label, val, max, color) => {
+    const pct = Math.min(val/max*100,100);
+    return `<div class="progress-row">
+      <span class="progress-label">${label}</span>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <span class="progress-pct">${r(val)}<span style="color:var(--muted)">/${max}</span></span>
+    </div>`;
+  };
+
+  const entriesHtml = log.length
+    ? log.map(e => `<div class="food-entry">
+        <div class="food-entry-info">
+          <div class="food-entry-name">${e.name}${e.grams?` <span style="font-weight:400;color:var(--muted);font-size:12px">(${e.grams}g)</span>`:''}  </div>
+          <div class="food-entry-macros">P ${r(e.protein)}g · F ${r(e.fat)}g · C ${r(e.carbs)}g</div>
+        </div>
+        <div class="food-entry-kcal">${r(e.kcal)}</div>
+        <button class="del-btn" onclick="removeFoodLog('${e.id}')">×</button>
+      </div>`).join('')
+    : `<div class="empty-state"><div class="emoji">🥗</div>Nothing logged yet today</div>`;
+
+  document.getElementById('tab-food').innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="font-size:18px">Today's food</h2>
+        <button class="btn-add" onclick="openLogFoodModal()">+ Log food</button>
+      </div>
+      ${mkBar('Calories', totals.kcal, targets.kcal, 'var(--primary)')}
+      ${mkBar('Protein',  totals.protein, targets.protein, 'var(--protein)')}
+      ${mkBar('Fat',      totals.fat, targets.fat, 'var(--fat)')}
+      ${mkBar('Carbs',    totals.carbs, targets.carbs, 'var(--carbs)')}
+    </div>
+    <div class="section-title">Food log</div>
+    <div class="card" style="padding:0;overflow:hidden">${entriesHtml}</div>
+    <div style="height:8px"></div>
+  `;
+}
+
+// ── RENDER: EXERCISE ──────────────────────────
+function renderExercise() {
+  const weekDates = getWeekDates(S.selectedDate);
+  const today = todayStr();
+  const plan = getPlan();
+  const wlog = getWLog();
+  const exs = getExercises();
+
+  const stripHtml = weekDates.map(d => {
+    const {day, num} = formatShort(d);
+    const hasPlan = (plan[d]||[]).length > 0;
+    const hasLog = wlog.some(e => e.date === d);
+    const isSel = d === S.selectedDate;
+    const isToday = d === today;
+    return `<button class="week-day${isSel?' active':''}${isToday&&!isSel?' today':''}${hasPlan||hasLog?' has-data':''}" onclick="selectDate('${d}')">
+      <span class="week-day-name">${day}</span>
+      <span class="week-day-num">${num}</span>
+    </button>`;
+  }).join('');
+
+  const selPlan = plan[S.selectedDate] || [];
+  const selLog = wlog.filter(e => e.date === S.selectedDate);
+
+  const planHtml = selPlan.length
+    ? selPlan.map((p,i) => {
+        const ex = exs.find(e => e.id === p.exerciseId); if (!ex) return '';
+        const detail = [p.sets&&`${p.sets} sets`, p.reps&&`${p.reps} reps`, p.duration&&`${p.duration} min`].filter(Boolean).join(' · ');
+        return `<div class="exercise-entry">
+          <div class="exercise-entry-info"><div class="exercise-entry-name">${ex.name}</div><div class="exercise-entry-detail">${detail||'—'}</div></div>
+          <button class="del-btn" onclick="removePlan('${S.selectedDate}',${i})">×</button>
+        </div>`;
+      }).join('')
+    : `<div class="empty-state" style="padding:16px 0"><div class="emoji">📋</div>Nothing planned</div>`;
+
+  const logHtml = selLog.length
+    ? selLog.map(l => {
+        const ex = exs.find(e => e.id === l.exerciseId); if (!ex) return '';
+        const detail = [l.sets&&`${l.sets} sets`, l.reps&&`${l.reps} reps`, l.duration&&`${l.duration} min`].filter(Boolean).join(' · ');
+        return `<div class="exercise-entry">
+          <div style="width:20px;height:20px;border-radius:50%;background:var(--success);flex-shrink:0;display:flex;align-items:center;justify-content:center">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+          </div>
+          <div class="exercise-entry-info"><div class="exercise-entry-name">${ex.name}</div><div class="exercise-entry-detail">${detail||'—'}</div></div>
+          <button class="del-btn" onclick="removeWLog('${l.id}')">×</button>
+        </div>`;
+      }).join('')
+    : `<div class="empty-state" style="padding:16px 0"><div class="emoji">✍️</div>Nothing logged yet</div>`;
+
+  const gapData = detectGapsLocal();
+  const coveredHtml = gapData.covered.length
+    ? `<div class="covered-tags">${gapData.covered.filter(m => KEY_STRENGTH.includes(m)).map(m => `<span class="covered-tag">✓ ${m}</span>`).join('')}</div>`
+    : '';
+
+  let gapHtml;
+  if (gapData.gaps.length === 0) {
+    gapHtml = `<h3>Full balance this week 🎯</h3><p>All major muscle groups covered.</p>${coveredHtml}`;
+  } else {
+    const suggHtml = gapData.suggestions.map(s =>
+      `<div class="gap-item">
+        <div class="gap-item-name">${s.exercise.name}</div>
+        <div class="gap-item-target">Targets: ${s.gap}</div>
+        <div class="gap-item-detail">${s.exercise.instructions}</div>
+        <div class="gap-item-detail" style="margin-top:4px;opacity:0.6">${s.exercise.equipment !== 'none' ? s.exercise.equipment : 'bodyweight'}</div>
+      </div>`
+    ).join('');
+    gapHtml = `<h3>This week's gaps</h3>
+      <p>Missing: <strong>${gapData.gaps.join(', ')}</strong></p>
+      ${coveredHtml}
+      ${suggHtml}`;
+  }
+
+  document.getElementById('tab-exercise').innerHTML = `
+    <div style="background:var(--surface);border-bottom:1px solid var(--border)">
+      <div class="week-strip">${stripHtml}</div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:600;font-size:14px">Planned</span>
+        <button class="btn-add-sm" onclick="openAddPlanModal()">+ Plan</button>
+      </div>
+      ${planHtml}
+      <div class="sep" style="margin:0"></div>
+      <div style="padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:600;font-size:14px">Logged</span>
+        <button class="btn-add-sm" onclick="openLogExerciseModal()">+ Log</button>
+      </div>
+      ${logHtml}
+    </div>
+    <div class="gap-card">${gapHtml}</div>
+    <div style="height:8px"></div>
+  `;
+}
+
+// ── RENDER: LIBRARY ───────────────────────────
+function renderLibrary() {
+  const sub = S.libSubtab;
+  const subtabs = ['foods','exercises'].map(s =>
+    `<button class="lib-subtab${s===sub?' active':''}" onclick="setLibSubtab('${s}')">${s==='foods'?'Foods':'Exercises'}</button>`
+  ).join('');
+
+  let content = '';
+  if (sub === 'foods') {
+    const foods = getFoods();
+    const list = foods.length
+      ? foods.map(f => `<div class="food-entry">
+          <div class="food-entry-info">
+            <div class="food-entry-name">${f.name}</div>
+            <div class="food-entry-macros">Per 100g · P ${r(f.per100g.protein)}g · F ${r(f.per100g.fat)}g · C ${r(f.per100g.carbs)}g</div>
+          </div>
+          <div class="food-entry-kcal">${r(f.per100g.kcal)}</div>
+          <button class="del-btn" onclick="deleteFood('${f.id}')">×</button>
+        </div>`).join('')
+      : `<div class="empty-state"><div class="emoji">🫙</div>No saved foods yet<br><span style="font-size:12px;color:var(--muted)">Add foods to build your personal library</span></div>`;
+    content = `<div style="padding:10px 16px;display:flex;justify-content:flex-end"><button class="btn-add" onclick="openAddFoodToLib()">+ Add food</button></div>
+      <div class="card" style="padding:0;overflow:hidden">${list}</div>`;
+  } else {
+    const exs = getExercises();
+    const list = exs.map(ex => {
+      const muscles = ex.muscleGroups.map(m => `<span class="chip chip-muscle">${m}</span>`).join('');
+      const equip = ex.equipment !== 'none' ? `<span class="chip chip-equip">${ex.equipment}</span>` : '';
+      return `<div class="exercise-entry" style="align-items:flex-start;padding:14px 16px">
+        <div class="exercise-entry-info">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="exercise-entry-name">${ex.name}</span>
+            <span class="chip chip-cat-${ex.category}" style="font-size:10px;padding:2px 7px">${ex.category}</span>
+          </div>
+          <div class="chips" style="margin-top:6px">${muscles}${equip}</div>
+          <div class="exercise-entry-detail" style="margin-top:6px">${ex.instructions}</div>
+        </div>
+        <button class="del-btn" onclick="deleteExercise('${ex.id}')">×</button>
+      </div>`;
+    }).join('');
+    content = `<div style="padding:10px 16px;display:flex;justify-content:flex-end"><button class="btn-add" onclick="openAddExerciseModal()">+ Add exercise</button></div>
+      <div class="card" style="padding:0;overflow:hidden">${list}</div>`;
+  }
+
+  document.getElementById('tab-library').innerHTML = `
+    <div class="lib-subtabs">${subtabs}</div>
+    ${content}
+    <div style="height:8px"></div>
+  `;
+}
+
+// ── MODALS ────────────────────────────────────
+function openModal(title, html) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+function handleModalOutside(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+// LOG FOOD
+function openLogFoodModal() {
+  const foods = getFoods();
+  const listHtml = foods.length
+    ? `<div class="search-list">${foods.map(f =>
+        `<div class="search-list-item" onclick="selectFoodToLog('${f.id}')">
+          <div>
+            <div class="search-list-item-name">${f.name}</div>
+            <div class="search-list-item-sub">${r(f.per100g.kcal)} kcal · P ${r(f.per100g.protein)}g · F ${r(f.per100g.fat)}g per 100g</div>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+        </div>`).join('')}</div>`
+    : `<p class="text-muted" style="margin-top:8px">Library is empty — add foods there first, or log a new food below.</p>`;
+
+  openModal('Log food', `
+    <div class="form-field">
+      <label>Search your library</label>
+      <input type="text" id="lib-filter" placeholder="Type to filter…" oninput="filterLib()" autocomplete="off">
+    </div>
+    <div id="lib-list">${listHtml}</div>
+    <div class="sep"></div>
+    <button class="btn-full secondary" onclick="openAddFoodToLib(false)">+ Log a food not in library</button>
+  `);
+}
+
+function filterLib() {
+  const q = document.getElementById('lib-filter').value.toLowerCase();
+  document.querySelectorAll('#lib-list .search-list-item').forEach(el => {
+    el.style.display = el.querySelector('.search-list-item-name').textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+function selectFoodToLog(foodId) {
+  const food = getFoods().find(f => f.id === foodId);
+  if (!food) return;
+  _currentFood = food;
+  openModal(`Log ${food.name}`, `
+    <div class="form-field">
+      <label>Amount (grams)</label>
+      <input type="number" id="log-grams" value="100" min="1" max="2000" oninput="updateLogPreview()">
+    </div>
+    <div class="macro-preview" id="log-preview">
+      ${previewHtml(food.per100g, 100)}
+    </div>
+    <button class="btn-full primary" onclick="logFoodEntry()">Log food</button>
+  `);
+}
+
+function updateLogPreview() {
+  if (!_currentFood) return;
+  const g = parseFloat(document.getElementById('log-grams').value) || 0;
+  const el = document.getElementById('log-preview');
+  if (el) el.innerHTML = previewHtml(_currentFood.per100g, g);
+}
+
+function previewHtml(p, g) {
+  const rt = g / 100;
+  return `
+    <div class="macro-preview-item"><div class="macro-preview-val" style="color:var(--primary)">${r(p.kcal*rt)}</div><div class="macro-preview-label">kcal</div></div>
+    <div class="macro-preview-item"><div class="macro-preview-val" style="color:var(--protein)">${r(p.protein*rt)}g</div><div class="macro-preview-label">protein</div></div>
+    <div class="macro-preview-item"><div class="macro-preview-val" style="color:var(--fat)">${r(p.fat*rt)}g</div><div class="macro-preview-label">fat</div></div>
+    <div class="macro-preview-item"><div class="macro-preview-val" style="color:var(--carbs)">${r(p.carbs*rt)}g</div><div class="macro-preview-label">carbs</div></div>`;
+}
+
+function logFoodEntry() {
+  if (!_currentFood) return;
+  const grams = parseFloat(document.getElementById('log-grams').value) || 100;
+  const rt = grams / 100;
+  const entry = {
+    id: uid(), date: todayStr(), name: _currentFood.name, grams,
+    kcal:    _currentFood.per100g.kcal * rt,
+    protein: _currentFood.per100g.protein * rt,
+    fat:     _currentFood.per100g.fat * rt,
+    carbs:   _currentFood.per100g.carbs * rt,
+  };
+  const log = getFoodLog(); log.push(entry); saveFoodLog(log);
+  closeModal(); rerender();
+}
+
+// ADD FOOD (with OpenFoodFacts search)
+function openAddFoodToLib(libOnly) {
+  S._libOnly = libOnly !== false;
+  S._searchResults = [];
+  openModal('Add food', `
+    <div class="form-field">
+      <label>Search OpenFoodFacts</label>
+      <div class="search-input-row">
+        <input type="text" id="off-query" placeholder="e.g. Chicken breast" autocomplete="off"
+          onkeydown="if(event.key==='Enter')searchOFF()">
+        <button class="btn-add-sm" id="off-search-btn" onclick="searchOFF()">Search</button>
+      </div>
+    </div>
+    <div id="off-results"></div>
+    <div class="sep"></div>
+    <p class="text-muted" style="margin-bottom:8px;font-size:12px">Or enter macros manually (per 100g):</p>
+    <div class="form-field"><label>Food name</label><input type="text" id="manual-name" placeholder="Name" autocomplete="off"></div>
+    <div class="form-row">
+      <div class="form-field"><label>kcal</label><input type="number" id="manual-kcal" placeholder="0" min="0"></div>
+      <div class="form-field"><label>Protein (g)</label><input type="number" id="manual-prot" placeholder="0" min="0"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>Fat (g)</label><input type="number" id="manual-fat" placeholder="0" min="0"></div>
+      <div class="form-field"><label>Carbs (g)</label><input type="number" id="manual-carbs" placeholder="0" min="0"></div>
+    </div>
+    <button class="btn-full primary" onclick="saveManualFood()">Save to library${S._libOnly?'':' & log today'}</button>
+  `);
+}
+
+async function searchOFF() {
+  const q = (document.getElementById('off-query').value || '').trim();
+  if (!q) return;
+  const btn = document.getElementById('off-search-btn');
+  const res = document.getElementById('off-results');
+  btn.innerHTML = '<span class="spinner"></span>'; btn.disabled = true;
+  res.innerHTML = '';
+  try {
+    const results = await searchOpenFoodFacts(q);
+    S._searchResults = results;
+    if (!results.length) {
+      res.innerHTML = '<p class="text-muted" style="margin-top:8px;font-size:13px">No results — try a different term or enter manually below.</p>';
+    } else {
+      res.innerHTML = `<div class="search-list">${results.map((r2,i) =>
+        `<div class="search-list-item" onclick="selectOFFResult(${i})">
+          <div style="min-width:0;flex:1">
+            <div class="search-list-item-name">${r2.displayName}</div>
+            <div class="search-list-item-sub">${r2.per100g.kcal} kcal · P ${r2.per100g.protein}g · F ${r2.per100g.fat}g · C ${r2.per100g.carbs}g per 100g</div>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+        </div>`).join('')}</div>`;
+    }
+  } catch {
+    res.innerHTML = '<p class="text-muted" style="margin-top:8px;font-size:13px">Search failed — check your connection or enter manually.</p>';
+  }
+  btn.innerHTML = 'Search'; btn.disabled = false;
+}
+
+function selectOFFResult(i) {
+  const result = S._searchResults[i]; if (!result) return;
+  // Pre-fill manual fields
+  const n = document.getElementById('manual-name');
+  if (n) n.value = result.name;
+  const p = result.per100g;
+  ['kcal','prot','fat','carbs'].forEach((k,idx) => {
+    const vals = [p.kcal, p.protein, p.fat, p.carbs];
+    const el = document.getElementById('manual-' + k);
+    if (el) el.value = vals[idx];
+  });
+  document.getElementById('off-results').innerHTML =
+    `<div style="background:var(--success);color:white;border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;margin-top:8px">
+      ✓ "${result.name}" selected — macros filled below. Edit if needed.
+    </div>`;
+}
+
+function saveManualFood() {
+  const name = (document.getElementById('manual-name').value || '').trim();
+  if (!name) { alert('Food name required'); return; }
+  const per100g = {
+    kcal:    parseFloat(document.getElementById('manual-kcal').value)  || 0,
+    protein: parseFloat(document.getElementById('manual-prot').value)  || 0,
+    fat:     parseFloat(document.getElementById('manual-fat').value)   || 0,
+    carbs:   parseFloat(document.getElementById('manual-carbs').value) || 0,
+  };
+  const food = { id: uid(), name, per100g };
+  const foods = getFoods(); foods.push(food); saveFoods(foods);
+
+  if (!S._libOnly) {
+    _currentFood = food;
+    openModal(`Log ${name}`, `
+      <div class="form-field"><label>Amount (grams)</label><input type="number" id="log-grams" value="100" min="1" oninput="updateLogPreview()"></div>
+      <div class="macro-preview" id="log-preview">${previewHtml(per100g, 100)}</div>
+      <button class="btn-full primary" onclick="logFoodEntry()">Log food</button>
+    `);
+  } else {
+    closeModal(); rerender();
+  }
+}
+
+// ADD TO PLAN
+function openAddPlanModal() {
+  const exs = getExercises();
+  const opts = exs.map(e => `<option value="${e.id}">${e.name} (${e.category})</option>`).join('');
+  openModal('Plan an exercise', `
+    <div class="form-field"><label>Exercise</label><select id="plan-ex">${opts}</select></div>
+    <div class="form-row">
+      <div class="form-field"><label>Sets</label><input type="number" id="plan-sets" placeholder="3" min="1"></div>
+      <div class="form-field"><label>Reps</label><input type="number" id="plan-reps" placeholder="12" min="1"></div>
+    </div>
+    <div class="form-field"><label>Duration (min) — cardio</label><input type="number" id="plan-dur" placeholder="—" min="1"></div>
+    <div class="form-field"><label>Notes (optional)</label><input type="text" id="plan-notes" placeholder="—"></div>
+    <button class="btn-full primary" onclick="savePlanEntry()">Add to plan</button>
+  `);
+}
+function savePlanEntry() {
+  const entry = {
+    exerciseId: document.getElementById('plan-ex').value,
+    sets:     parseInt(document.getElementById('plan-sets').value) || null,
+    reps:     parseInt(document.getElementById('plan-reps').value) || null,
+    duration: parseInt(document.getElementById('plan-dur').value)  || null,
+    notes:    document.getElementById('plan-notes').value,
+  };
+  const plan = getPlan();
+  if (!plan[S.selectedDate]) plan[S.selectedDate] = [];
+  plan[S.selectedDate].push(entry);
+  savePlan(plan); closeModal(); rerender();
+}
+
+// LOG EXERCISE
+function openLogExerciseModal() {
+  const exs = getExercises();
+  const opts = exs.map(e => `<option value="${e.id}">${e.name} (${e.category})</option>`).join('');
+  openModal('Log exercise', `
+    <div class="form-field"><label>Exercise</label><select id="log-ex">${opts}</select></div>
+    <div class="form-row">
+      <div class="form-field"><label>Sets</label><input type="number" id="log-sets" placeholder="3" min="1"></div>
+      <div class="form-field"><label>Reps</label><input type="number" id="log-reps" placeholder="12" min="1"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>Duration (min)</label><input type="number" id="log-dur" placeholder="—" min="1"></div>
+      <div class="form-field"><label>Effort (1–5)</label><input type="number" id="log-effort" placeholder="3" min="1" max="5"></div>
+    </div>
+    <button class="btn-full primary" onclick="saveWLogEntry()">Log it</button>
+  `);
+}
+function saveWLogEntry() {
+  const entry = {
+    id: uid(), date: S.selectedDate,
+    exerciseId: document.getElementById('log-ex').value,
+    sets:     parseInt(document.getElementById('log-sets').value)   || null,
+    reps:     parseInt(document.getElementById('log-reps').value)   || null,
+    duration: parseInt(document.getElementById('log-dur').value)    || null,
+    effort:   parseInt(document.getElementById('log-effort').value) || null,
+  };
+  const log = getWLog(); log.push(entry); saveWLog(log);
+  closeModal(); rerender();
+}
+
+// ADD EXERCISE
+function openAddExerciseModal() {
+  S._tempMuscles = [];
+  const grid = MUSCLE_GROUPS.map(m =>
+    `<button class="muscle-toggle" id="mg_${m.replace(/\s/g,'_')}" onclick="toggleMuscle('${m}')">${m}</button>`
+  ).join('');
+  const catOpts = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+  const eqOpts  = EQUIPMENT.map(e => `<option value="${e}">${e}</option>`).join('');
+  openModal('Add exercise', `
+    <div class="form-field"><label>Name</label><input type="text" id="ex-name" placeholder="e.g. Goblet Squat" autocomplete="off"></div>
+    <div class="form-row">
+      <div class="form-field"><label>Category</label><select id="ex-cat">${catOpts}</select></div>
+      <div class="form-field"><label>Equipment</label><select id="ex-eq">${eqOpts}</select></div>
+    </div>
+    <div class="form-field"><label>Muscle groups</label><div class="muscle-grid">${grid}</div></div>
+    <div class="form-field" style="margin-top:12px"><label>Instructions</label><input type="text" id="ex-instr" placeholder="Brief cue…"></div>
+    <button class="btn-full primary" onclick="saveExercise()">Save exercise</button>
+  `);
+}
+function toggleMuscle(m) {
+  const btn = document.getElementById('mg_' + m.replace(/\s/g,'_'));
+  if (S._tempMuscles.includes(m)) {
+    S._tempMuscles = S._tempMuscles.filter(x => x !== m);
+    btn.classList.remove('selected');
+  } else {
+    S._tempMuscles.push(m);
+    btn.classList.add('selected');
+  }
+}
+function saveExercise() {
+  const name = (document.getElementById('ex-name').value || '').trim();
+  if (!name) { alert('Name required'); return; }
+  const ex = {
+    id: uid(), name,
+    category:     document.getElementById('ex-cat').value,
+    equipment:    document.getElementById('ex-eq').value,
+    muscleGroups: [...S._tempMuscles],
+    instructions: document.getElementById('ex-instr').value,
+  };
+  const exs = getExercises(); exs.push(ex); saveExercises(exs);
+  closeModal(); rerender();
+}
+
+// SETTINGS + EXPORT/IMPORT
+function openSettings() {
+  const s = getSettings();
+  openModal('Settings', `
+    <div class="form-field"><label>Name</label><input type="text" id="set-name" value="${s.name||''}" placeholder="Sara"></div>
+    <button class="btn-full primary" style="margin-bottom:4px" onclick="saveSettingsForm()">Save name</button>
+    <div class="sep"></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">Your data is stored in this browser. Export regularly to keep a backup file on your phone.</p>
+    <button class="export-btn" onclick="exportData()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export data (download backup)
+    </button>
+    <label class="export-btn" style="cursor:pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Restore from backup
+      <input type="file" accept=".json" style="display:none" onchange="importData(this)">
+    </label>
+    <div class="sep"></div>
+    <div style="background:var(--bg);border-radius:var(--radius-sm);padding:14px;font-size:12px;color:var(--muted);line-height:1.6">
+      <strong style="color:var(--text);font-size:13px">Daily targets</strong><br>
+      Rest: 2,050 kcal · 105g protein<br>
+      Strength: 2,050 kcal · 115g protein<br>
+      Cardio: 2,100 kcal · 105g protein<br>
+      Mixed: 2,100 kcal · 115g protein<br>
+      <span style="font-size:11px;opacity:0.7">Mifflin-St Jeor · 24F · 52 kg · 160 cm · very active</span>
+    </div>
+    <button class="btn-full" style="margin-top:14px;color:var(--danger);font-size:13px" onclick="if(confirm('Clear ALL data — are you sure?')){localStorage.clear();location.reload()}">Clear all data</button>
+  `);
+}
+function saveSettingsForm() {
+  saveSettings({ name: document.getElementById('set-name').value });
+  closeModal();
+}
+
+// EXPORT / IMPORT
+const STORAGE_KEYS = ['fm_settings','fm_foods','fm_food_log','fm_exercises','fm_plan','fm_wlog','fm_daytypes'];
+
+function exportData() {
+  const data = {};
+  STORAGE_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v) data[k] = v; });
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `form-backup-${todayStr()}.json`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function importData(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      Object.entries(data).forEach(([k, v]) => localStorage.setItem(k, v));
+      alert('Data restored. Reloading…');
+      location.reload();
+    } catch { alert('Invalid backup file — make sure you selected a Form backup.'); }
+  };
+  reader.readAsText(file);
+}
+
+// ── NAVIGATION ────────────────────────────────
+function showTab(tab) {
+  ['today','food','exercise','library'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('hidden', t !== tab);
+    document.getElementById('nav-'+t).classList.toggle('active', t === tab);
+  });
+  S.tab = tab; rerender();
+}
+
+function setDay(type)    { setDayType(todayStr(), type); rerender(); }
+function selectDate(d)   { S.selectedDate = d; rerender(); }
+function setLibSubtab(s) { S.libSubtab = s; rerender(); }
+
+function removeFoodLog(id)     { saveFoodLog(getFoodLog().filter(e => e.id !== id)); rerender(); }
+function removePlan(date, idx) { const p = getPlan(); if (p[date]) { p[date].splice(idx,1); savePlan(p); rerender(); } }
+function removeWLog(id)        { saveWLog(getWLog().filter(e => e.id !== id)); rerender(); }
+function deleteFood(id)        { if (!confirm('Remove from library?')) return; saveFoods(getFoods().filter(f => f.id !== id)); rerender(); }
+function deleteExercise(id)    { if (!confirm('Remove exercise?')) return; saveExercises(getExercises().filter(e => e.id !== id)); rerender(); }
+
+// ── RERENDER ──────────────────────────────────
+function rerender() {
+  const t = S.tab;
+  if (t === 'today')    renderToday();
+  if (t === 'food')     renderFood();
+  if (t === 'exercise') renderExercise();
+  if (t === 'library')  renderLibrary();
+}
+
+// ── SETUP + INIT ──────────────────────────────
+function setupDone() {
+  const name = (document.getElementById('setup-name').value || '').trim();
+  if (!name) { alert('Enter your name to get started'); return; }
+  saveSettings({ name });
+  launch();
+}
+
+function launch() {
+  document.getElementById('setup-screen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  getExercises(); // ensure default exercises are seeded
+  const d = new Date();
+  document.getElementById('top-date').textContent =
+    d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
+  renderToday();
+}
+
+(function init() {
+  if (getSettings().name) launch();
+  // expose all functions called from inline HTML
+  const expose = {
+    showTab, setDay, selectDate, setLibSubtab,
+    openLogFoodModal, openAddFoodToLib, openAddPlanModal, openLogExerciseModal, openAddExerciseModal, openSettings,
+    saveSettingsForm, closeModal, handleModalOutside,
+    filterLib, selectFoodToLog, logFoodEntry, updateLogPreview,
+    searchOFF, selectOFFResult, saveManualFood,
+    savePlanEntry, saveWLogEntry, toggleMuscle, saveExercise,
+    removeFoodLog, removePlan, removeWLog, deleteFood, deleteExercise,
+    exportData, importData, setupDone,
+  };
+  Object.assign(window, expose);
+})();
+</script>
+
+
+</body></html>
